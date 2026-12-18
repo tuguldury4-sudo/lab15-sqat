@@ -18,7 +18,7 @@ public final class Calculator {
         return a - b;
     }
 
-    /** Хоёр бүхэл тооны үржвэр. */
+    /** Хоёр бүхэл тооны үржвэр; хальсан тохиолдолд Java-гийн {@code int} дүрэм үйлчилнэ. */
     public int multiply(int a, int b) {
         return a * b;
     }

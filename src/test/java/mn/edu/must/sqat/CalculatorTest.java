@@ -65,6 +65,12 @@ class CalculatorTest {
     }
 
     @Test
+    @DisplayName("divide: эерэг үлдэгдэлтэй хуваалт тэг рүү тайрагдана")
+    void dividePositiveTruncatesTowardZero() {
+        assertEquals(3, calc.divide(7, 2));
+    }
+
+    @Test
     @DisplayName("divide: тэгт хуваахад exception")
     void divideByZeroThrows() {
         IllegalArgumentException error = assertThrows(
