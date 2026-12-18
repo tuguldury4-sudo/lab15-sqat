@@ -1,6 +1,7 @@
 package mn.edu.must.sqat;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -33,7 +34,42 @@ class CalculatorTest {
         assertEquals(-4, calc.subtract(3, 7));
     }
 
-    // TODO (PR #1): multiply, divide-ын тестүүд нэмэх
-    //   - divide(10, 2) == 5
-    //   - divide(x, 0) -> IllegalArgumentException (assertThrows)
+    @Test
+    @DisplayName("multiply: хоёр эерэг тоо")
+    void multiplyPositive() {
+        assertEquals(42, calc.multiply(6, 7));
+    }
+
+    @Test
+    @DisplayName("multiply: тэгээр үржүүлэх")
+    void multiplyByZero() {
+        assertEquals(0, calc.multiply(Integer.MAX_VALUE, 0));
+    }
+
+    @Test
+    @DisplayName("multiply: сөрөг ба эерэг тоо")
+    void multiplyNegative() {
+        assertEquals(-24, calc.multiply(-6, 4));
+    }
+
+    @Test
+    @DisplayName("divide: үлдэгдэлгүй хуваалт")
+    void divideEvenly() {
+        assertEquals(5, calc.divide(10, 2));
+    }
+
+    @Test
+    @DisplayName("divide: сөрөг бүхэл хуваалт тэг рүү тайрагдана")
+    void divideTruncatesTowardZero() {
+        assertEquals(-3, calc.divide(-7, 2));
+    }
+
+    @Test
+    @DisplayName("divide: тэгт хуваахад exception")
+    void divideByZeroThrows() {
+        IllegalArgumentException error = assertThrows(
+                IllegalArgumentException.class,
+                () -> calc.divide(10, 0));
+        assertEquals("0-д хуваах боломжгүй", error.getMessage());
+    }
 }
