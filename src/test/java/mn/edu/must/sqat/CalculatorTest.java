@@ -78,4 +78,16 @@ class CalculatorTest {
                 () -> calc.divide(10, 0));
         assertEquals("0-д хуваах боломжгүй", error.getMessage());
     }
+
+    @Test
+    @DisplayName("percentOf: хэсгийг нийтэд харьцуулж хувь тооцно")
+    void percentOfCalculatesRatio() {
+        assertEquals(12.5, calc.percentOf(25, 200));
+    }
+
+    @Test
+    @DisplayName("percentOf: нийт тэг бол 0 буцаана")
+    void percentOfZeroTotalReturnsZero() {
+        assertEquals(0.0, calc.percentOf(25, 0));
+    }
 }
