@@ -57,6 +57,8 @@ remote: - Required status check "build" is expected.
 Хоёр inline сэтгэгдэлд PR дээр хариулж, засварын commit-ийг push хийсний дараа thread-үүдийг
 resolve хийсэн. Локал гурван хаалганы ногоон үр дүн
 [`results/mvn-verify-pr1.txt`](results/mvn-verify-pr1.txt)-д хадгалагдсан.
+AI-аар хийсэн review-ийн нэр, prompt, гаралт болон олдвор бүрийн шийдвэрийг
+[`review-ai.md`](review-ai.md)-д бүртгэсэн.
 
 ## PR #2 — Checkstyle улаан → JaCoCo улаан → ногоон
 
